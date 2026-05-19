@@ -13,7 +13,7 @@ class EdgeMenu extends StatefulWidget {
 class EdgeMenuState extends State<EdgeMenu>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
-  late Animation<Offset> _SlideAnimation;
+  late Animation<Offset> _slideAnimation;
   bool _isOpen = false;
 
   @override
@@ -23,7 +23,7 @@ class EdgeMenuState extends State<EdgeMenu>
       vsync: this,
       duration: const Duration(milliseconds: 200),
     );
-    _SlideAnimation = Tween<Offset>(
+    _slideAnimation = Tween<Offset>(
       begin: const Offset(-1.0, 0.0),
       end: Offset.zero,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
@@ -73,7 +73,7 @@ class EdgeMenuState extends State<EdgeMenu>
             ),
           ),
           SlideTransition(
-            position: _SlideAnimation,
+            position: _slideAnimation,
             child: Align(
               alignment: Alignment.centerLeft,
               child: SizedBox(

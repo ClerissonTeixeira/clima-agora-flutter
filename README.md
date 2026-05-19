@@ -1,16 +1,65 @@
-# flutter_application
+# Clima Agora
 
-A new Flutter project.
+Aplicativo Flutter para consulta de clima usando a API da OpenWeather.
 
-## Getting Started
+O app permite:
 
-This project is a starting point for a Flutter application.
+- carregar clima pela localizacao do usuario;
+- usar Sao Paulo como cidade padrao caso a permissao de localizacao seja negada;
+- buscar cidades pelo nome;
+- exibir temperatura atual, sensacao termica, umidade, vento e previsoes por hora/semana.
 
-A few resources to get you started if this is your first Flutter project:
+## Tecnologias
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- Flutter
+- Dart
+- Riverpod
+- Dio
+- Geolocator
+- flutter_dotenv
+- OpenWeather API
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Como rodar o projeto
+
+1. Instale as dependencias:
+
+```powershell
+flutter pub get
+```
+
+2. Crie um arquivo `.env` na raiz do projeto.
+
+3. Copie o conteudo de `.env.example` para `.env` e informe sua chave da OpenWeather:
+
+```env
+OPENWEATHER_API_KEY=sua_chave_da_openweather_aqui
+```
+
+4. Rode o app no Chrome:
+
+```powershell
+flutter run -d chrome
+```
+
+## Observacao sobre a chave da API
+
+O arquivo `.env` nao deve ser enviado para o GitHub, pois contem uma chave privada de API.
+
+Este repositorio inclui apenas `.env.example`, que serve como modelo.
+
+## Validacao
+
+Comandos usados para validar o projeto:
+
+```powershell
+flutter analyze
+flutter test
+flutter build web
+```
+
+## Relatorios
+
+O projeto inclui relatorios de apoio:
+
+- `RELATORIO_EXECUCAO.md`: explica o que foi necessario configurar para rodar o projeto.
+- `RELATORIO_ESTUDO_CODIGO.md`: explica a estrutura do codigo e como as partes se conectam.

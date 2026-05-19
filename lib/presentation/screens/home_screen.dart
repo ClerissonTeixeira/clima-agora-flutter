@@ -14,7 +14,7 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final weaterAsync = ref.watch(WeatherProvider);
+    final weaterAsync = ref.watch(weatherProvider);
 
     return EdgeMenu(
       key: edgeMenuKey,
@@ -322,7 +322,6 @@ class _SearchBarState extends ConsumerState<_SearchBar> {
     try {
       final repo = ref.read(weatherRepositoryProvider);
       final results = await repo.fetchCitySuggestions(trimmed);
-      print('🔍 Buscando: $trimmed — ${results.length} resultados');
       if (mounted) {
         setState(() {
           _suggestions = results;
@@ -331,7 +330,6 @@ class _SearchBarState extends ConsumerState<_SearchBar> {
         });
       }
     } catch (e) {
-      print('❌ Erro: $e');
       if (mounted) setState(() => _loading = false);
     }
   }

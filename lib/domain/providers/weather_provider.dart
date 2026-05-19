@@ -11,7 +11,7 @@ final selectedLocationProvider = StateProvider<Map<String, double>?>(
 
 final selectedCityNameProvider = StateProvider<String?>((ref) => null);
 
-final WeatherProvider = FutureProvider<WeatherModel>((ref) async {
+final weatherProvider = FutureProvider<WeatherModel>((ref) async {
   final selectedLocation = ref.watch(selectedLocationProvider);
   final repo = ref.read(weatherRepositoryProvider);
 
@@ -25,7 +25,8 @@ final WeatherProvider = FutureProvider<WeatherModel>((ref) async {
   final permission = await Geolocator.requestPermission();
   if (permission == LocationPermission.denied ||
       permission == LocationPermission.deniedForever) {
-    throw Exception('Permissão de localização negada');
+    ref.read(selectedCityNameProvider.notifier).state = 'Sao Paulo';
+    return repo.fetchWeather(lat: -23.5505, lon: -46.6333);
   }
 
   final position = await Geolocator.getCurrentPosition();
